@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pardon, Mimi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, playful, a little shy — a handmade apology card
+   IDEA: a greeting card you open section by section, signed by a cat
+   PICTURE: an original round cat holding a big heart, blinking, pettable
+   COLOUR and TYPE: candy pink field, lilac support, sunny yellow accent; Fredoka + Nunito
+   LAYOUT: card hero, letter, promise as chat bubbles, her words, the big question */
+:root{color-scheme:light;--pink:#ff7eb6;--pink2:#ffd1e6;--lilac:#b69cff;--lilac2:#e9e1ff;--sun:#ffd23f;--mint:#7fe0c3;--ink:#3a1838;--soft:#6e4a6b;--card:#fff8fc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pink2);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn{font-family:Fredoka,Nunito,sans-serif}
+h1{font-size:clamp(44px,9vw,84px);line-height:1;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 16px;text-wrap:balance}
+p{margin:0 0 14px;max-width:62ch}
+.band{position:relative;padding:clamp(40px,6vw,80px) max(5vw,18px)}
+.wrap{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.float{position:absolute;bottom:-40px;animation:up linear infinite;opacity:.7}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg)}}
+/* hero */
+.hero{background:linear-gradient(160deg,#ff9cc8 0%,#ffb3d6 45%,#c9b4ff 100%);min-height:92vh;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;width:100%}
+.hello{font-family:Fredoka;font-size:22px;color:#fff;background:var(--ink);display:inline-block;padding:4px 16px;border-radius:999px;margin-bottom:18px}
+.hero h1{color:#fff;text-shadow:0 4px 0 #e0559a}
+.hero p{font-size:19px;color:#4a1d47}
+.cat{width:100%;max-width:460px;margin:0 auto;display:block;cursor:pointer;filter:drop-shadow(0 18px 22px rgba(120,30,90,.25));transition:transform .2s}
+.cat:hover{transform:rotate(-3deg) scale(1.02)}
+.cat:focus-visible{outline:4px solid var(--sun);outline-offset:6px;border-radius:30px}
+.eye{animation:blink 4s infinite;transform-origin:center 210px;transform-box:view-box}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.purr{text-align:center;font-family:Fredoka;font-size:19px;color:#fff;min-height:30px;margin-top:6px}
+.btn{font-size:19px;font-weight:600;border:0;border-radius:999px;padding:13px 28px;min-height:48px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.go{background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #d9a800;text-decoration:none;display:inline-block;margin-top:8px}
+.go:hover{transform:translateY(-2px)}
+/* letter */
+.letter{background:var(--card)}
+.paper{background:#fff;border-radius:28px;padding:clamp(24px,4vw,48px);box-shadow:0 10px 0 var(--pink),0 20px 40px rgba(160,40,110,.15);max-width:760px;margin:0 auto;transform:rotate(-.6deg)}
+.paper h2{color:#e0559a}
+.sign{font-family:Fredoka;font-size:22px;color:var(--lilac);margin-top:10px}
+/* promise */
+.promise{background:var(--lilac2)}
+.promise .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.phone{background:var(--ink);border-radius:40px;padding:16px;max-width:340px;margin:0 auto;width:100%;box-shadow:0 24px 40px rgba(60,20,80,.25)}
+.screen{background:#fff6fb;border-radius:28px;padding:18px 14px;min-height:380px;display:flex;flex-direction:column;gap:10px}
+.top{text-align:center;font-family:Fredoka;font-weight:600;color:var(--soft);padding-bottom:8px;border-bottom:1px solid #f1d9e8;margin-bottom:4px}
+.bub{max-width:82%;padding:9px 14px;border-radius:20px;font-size:16px;opacity:0;transform:translateY(10px);transition:.4s}
+.bub.in{opacity:1;transform:none}
+.me{align-self:flex-end;background:var(--pink);color:#fff;border-bottom-right-radius:6px}
+.her{align-self:flex-start;background:var(--lilac2);color:var(--ink);border-bottom-left-radius:6px}
+.time{font-size:13px;color:var(--soft);align-self:center}
+.big{font-family:Fredoka;font-size:clamp(26px,4vw,36px);line-height:1.15;color:var(--ink);background:#fff;border-radius:20px;padding:14px 20px;display:inline-block;box-shadow:0 6px 0 var(--lilac);margin:6px 0 18px}
+/* words */
+.words{background:var(--sun)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin-top:22px}
+.flip{perspective:900px;height:210px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:center}
+.flip:focus-visible{outline:4px solid var(--ink);outline-offset:4px;border-radius:26px}
+.inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{background:#fff;box-shadow:0 8px 0 #e3b400}
+.front b{font-family:Fredoka;font-size:30px;line-height:1.1;color:#e0559a}
+.front small{color:var(--soft);margin-top:10px;font-size:14px}
+.back{background:var(--ink);color:#fff;transform:rotateY(180deg);font-size:17px}
+/* ask */
+.ask{background:linear-gradient(180deg,#ffb3d6,#ff8fc0);text-align:center;color:#fff}
+.ask h2{color:#fff;text-shadow:0 3px 0 #d94a8e}
+.arena{position:relative;height:200px;max-width:560px;margin:24px auto 0}
+.yes{background:var(--mint);color:var(--ink);box-shadow:0 5px 0 #3fb594;position:absolute;left:18%;top:60px;z-index:2}
+.no{background:#fff;color:#e0559a;box-shadow:0 5px 0 #f0a9cb;position:absolute;left:58%;top:60px;transition:left .25s,top .25s}
+.plea{font-family:Fredoka;font-size:20px;min-height:32px;color:var(--ink)}
+/* finale */
+#end{position:fixed;inset:0;z-index:20;background:rgba(255,190,220,.94);display:none;align-items:center;justify-content:center;padding:20px;text-align:center}
+#end.show{display:flex}
+#end .box{background:#fff;border-radius:32px;padding:32px 24px;max-width:480px;box-shadow:0 12px 0 var(--pink)}
+#end h2{color:#e0559a}
+#end svg{width:180px;height:auto}
+.rain{position:fixed;top:-50px;z-index:21;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+footer{background:var(--ink);color:#ffd1e6;text-align:center;padding:26px 18px;font-family:Fredoka;position:relative;z-index:1}
+@media(max-width:720px){
+  .hero .wrap,.promise .wrap{grid-template-columns:1fr}
+  .hero{min-height:auto;text-align:center}
+  .hero p{margin-inline:auto}
+  .cat{max-width:320px}
+  .yes{left:8%}.no{left:56%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="heart" viewBox="0 0 32 30"><path d="M16 29C6 21 0 15 0 8.5 0 3.8 3.6 0 8.2 0c3.2 0 5.9 1.9 7.8 4.6C17.9 1.9 20.6 0 23.8 0 28.4 0 32 3.8 32 8.5 32 15 26 21 16 29z"/></symbol>
+    <symbol id="paw" viewBox="0 0 40 40"><ellipse cx="20" cy="27" rx="11" ry="9"/><circle cx="8" cy="15" r="5"/><circle cx="16" cy="8" r="5"/><circle cx="25" cy="8" r="5"/><circle cx="33" cy="15" r="5"/></symbol>
+  </defs>
+</svg>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <span class="hello">Coucou Mimi</span>
+      <h1>Maryam, je suis désolé.</h1>
+      <p>Cutie patoutie, je t'ai fait cette petite page parce qu'un simple message ne me semblait pas suffisant. Prends ton temps, descends doucement, et caresse un peu le chat.</p>
+      <a class="btn go" href="#letter">Ouvrir ma lettre</a>
+    </div>
+    <div>
+      <svg class="cat" id="cat" viewBox="0 0 400 400" role="button" tabindex="0" aria-label="Un chat qui tient un cœur. Clique pour le caresser.">
+        <ellipse cx="200" cy="375" rx="130" ry="16" fill="#c0508f" opacity=".25"/>
+        <!-- tail -->
+        <path d="M300 320c60-10 70-80 40-100" stroke="#ffb067" stroke-width="22" fill="none" stroke-linecap="round"/>
+        <!-- body -->
+        <ellipse cx="200" cy="300" rx="115" ry="78" fill="#ffb067"/>
+        <ellipse cx="200" cy="315" rx="70" ry="50" fill="#ffe2c4"/>
+        <!-- ears -->
+        <path d="M100 150 85 50l85 55z" fill="#ff9d4d"/><path d="M108 132 101 75l45 32z" fill="#ff9cc8"/>
+        <path d="M300 150l15-100-85 55z" fill="#ff9d4d"/><path d="M292 132l7-57-45 32z" fill="#ff9cc8"/>
+        <!-- head -->
+        <ellipse cx="200" cy="185" rx="120" ry="100" fill="#ffb067"/>
+        <path d="M200 90c-14 0-22 10-22 22 0 0 10-6 22-6s22 6 22 6c0-12-8-22-22-22z" fill="#ff9d4d"/>
+        <ellipse cx="200" cy="225" rx="58" ry="42" fill="#ffe2c4"/>
+        <!-- eyes -->
+        <g class="eye"><ellipse cx="148" cy="190" rx="17" ry="21" fill="#3a1838"/><circle cx="154" cy="182" r="6" fill="#fff"/>
+        <ellipse cx="252" cy="190" rx="17" ry="21" fill="#3a1838"/><circle cx="258" cy="182" r="6" fill="#fff"/></g>
+        <!-- cheeks -->
+        <ellipse cx="115" cy="225" rx="18" ry="10" fill="#ff7eb6" opacity=".55"/><ellipse cx="285" cy="225" rx="18" ry="10" fill="#ff7eb6" opacity=".55"/>
+        <!-- nose & mouth -->
+        <path d="M190 212h20l-10 11z" fill="#ff5f9e"/>
+        <path d="M200 223c0 10-8 14-16 12M200 223c0 10 8 14 16 12" stroke="#3a1838" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- whiskers -->
+        <g stroke="#3a1838" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M60 205l70 8M62 232l68-6M340 205l-70 8M338 232l-68-6"/></g>
+        <!-- heart held in paws -->
+        <use href="#heart" x="150" y="262" width="100" height="94" fill="#ff3d8b"/>
+        <path d="M172 285c8-10 22-10 26 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/>
+        <ellipse cx="145" cy="330" rx="26" ry="20" fill="#ffb067"/><ellipse cx="255" cy="330" rx="26" ry="20" fill="#ffb067"/>
+      </svg>
+      <div class="purr" id="purr" aria-live="polite">Clique sur le chat</div>
+    </div>
+  </div>
+</header>
+
+<section class="band letter" id="letter">
+  <div class="wrap">
+    <div class="paper">
+      <h2>Chère Mimi,</h2>
+      <p>Je sais que j'ai fait une erreur, et je sais que je t'ai blessée. Je ne vais pas chercher d'excuses, parce que tu mérites mieux que des excuses. Tu mérites quelqu'un qui fait attention, qui t'écoute, et qui ne te laisse jamais dans le doute.</p>
+      <p>J'y ai beaucoup pensé, et je suis vraiment désolé. Pas un petit pardon vite fait, un vrai. Tu comptes bien plus pour moi que d'avoir raison.</p>
+      <p>Alors voilà, je le dis comme il faut : pardon, et je veux faire mieux. Pour toi.</p>
+      <div class="sign">Cœur sur toi, toujours</div>
+    </div>
+  </div>
+</section>
+
+<section class="band promise">
+  <div class="wrap">
+    <div>
+      <h2>Et une promesse</h2>
+      <div class="big">Je t'écrirai à chaque fois que je peux.</div>
+      <p>Entre les cours, au réveil, avant de dormir, dès que j'ai une minute. Plus jamais sans nouvelles. Si j'ai mon téléphone sous la main, tu auras de mes nouvelles.</p>
+    </div>
+    <div class="phone" aria-label="Exemple de messages">
+      <div class="screen" id="screen">
+        <div class="top">Mimi</div>
+        <div class="time bub">8:02</div>
+        <div class="me bub">Bonjour cutie patoutie</div>
+        <div class="me bub">Passe une belle journée, je pense à toi</div>
+        <div class="time bub">13:40</div>
+        <div class="me bub">Pause entre deux cours, je voulais juste te dire coucou</div>
+        <div class="time bub">22:15</div>
+        <div class="me bub">Bonne nuit Mimi, cœur sur toi</div>
+        <div class="her bub">Cœur sur toi aussi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band words">
+  <div class="wrap">
+    <h2>Ces mots qui n'appartiennent qu'à toi</h2>
+    <p>Tes petites expressions tournent en boucle dans ma tête. Touche une carte.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band ask" id="ask">
+  <div class="wrap">
+    <h2>Alors… tu me pardonnes, Mimi ?</h2>
+    <div class="plea" id="plea" aria-live="polite"></div>
+    <div class="arena" id="arena">
+      <button class="btn yes" id="yes">Oui</button>
+      <button class="btn no" id="no">Non</button>
+    </div>
+  </div>
+</section>
+
+<footer>Fait avec beaucoup d'amour (et un peu de stress), rien que pour Maryam.</footer>
+
+<div id="end" role="dialog" aria-modal="true" aria-labelledby="endT">
+  <div class="box">
+    <svg viewBox="0 0 400 300" aria-hidden="true">
+      <path d="M100 140 85 40l85 55zM300 140l15-100-85 55z" fill="#ff9d4d"/>
+      <ellipse cx="200" cy="175" rx="120" ry="100" fill="#ffb067"/>
+      <path d="M130 170q18-22 36 0M234 170q18-22 36 0" stroke="#3a1838" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="118" cy="210" rx="18" ry="10" fill="#ff7eb6" opacity=".6"/><ellipse cx="282" cy="210" rx="18" ry="10" fill="#ff7eb6" opacity=".6"/>
+      <path d="M190 200h20l-10 11z" fill="#ff5f9e"/>
+      <path d="M170 222q30 30 60 0" stroke="#3a1838" stroke-width="5" fill="#ff8fb5" stroke-linecap="round"/>
+      <use href="#heart" x="300" y="40" width="60" height="56" fill="#ff3d8b"/>
+      <use href="#heart" x="40" y="60" width="40" height="38" fill="#b69cff"/>
+    </svg>
+    <h2 id="endT">Merci Mimi !</h2>
+    <p>Tu viens de me rendre (moi et ce chat) super heureux. Je te promets de tenir parole. Les messages arrivent.</p>
+    <p style="font-family:Fredoka;font-size:22px;color:#b69cff;margin:0">Cœur sur toi, Muaaah <svg width="22" height="21" style="vertical-align:-3px" aria-label="cœur rose"><use href="#heart" fill="#ff5fa2"/></svg></p>
+    <button class="btn go" id="close" style="margin-top:18px">Fermer</button>
+  </div>
+</div>
+
+<script>
+{
+const words=[
+  {w:"Cœur sur toi",n:"Tu es spéciale",b:"Have more faith in yourself.<br><br>Aie plus confiance en toi.<br><br>もっと自分を信じて。"},
+  {w:"Cutie patoutie",n:"Touche pour voir",b:"Personne d'autre ne pourrait rendre ça aussi mignon."},
+  {w:"Miaou",n:"Pour l'amoureuse des chats",b:"Je sais que tu adores les chats, alors toute cette page, c'est un peu un chat qui te demande pardon."}
+];
+const cards=document.getElementById('cards');
+cards.innerHTML=words.map(x=>`<button class="flip" aria-pressed="false"><div class="inner"><div class="face front"><b>${x.w}</b><small>${x.n}</small></div><div class="face back">${x.b}</div></div></button>`).join('');
+cards.querySelectorAll('.flip').forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('on');c.setAttribute('aria-pressed',c.classList.contains('on'))}));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sky=document.getElementById('sky');
+const cols=['#ff7eb6','#b69cff','#ffd23f','#7fe0c3','#ffffff'];
+function floater(){
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  const sz=14+Math.random()*22;
+  s.setAttribute('class','float');s.setAttribute('width',sz);s.setAttribute('height',sz);
+  s.innerHTML=`<use href="#${Math.random()<.65?'heart':'paw'}" fill="${cols[Math.floor(Math.random()*cols.length)]}"/>`;
+  s.style.left=Math.random()*100+'vw';
+  const d=9+Math.random()*10;s.style.animationDuration=d+'s';
+  sky.appendChild(s);setTimeout(()=>s.remove(),d*1000);
+}
+if(!reduce){for(let i=0;i<6;i++)setTimeout(floater,i*600);setInterval(floater,1400)}
+
+function burst(n){
+  for(let i=0;i<n;i++){
+    const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const sz=18+Math.random()*26;
+    s.setAttribute('class','rain');s.setAttribute('width',sz);s.setAttribute('height',sz);
+    s.innerHTML=`<use href="#${Math.random()<.7?'heart':'paw'}" fill="${cols[Math.floor(Math.random()*4)]}"/>`;
+    s.style.left=Math.random()*100+'vw';
+    const d=2.5+Math.random()*2.5;s.style.animationDuration=d+'s';s.style.animationDelay=Math.random()*1.2+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),(d+1.5)*1000);
+  }
+}
+
+const purrs=["Rrrrr…","Le chat te demande pardon aussi","Miaou = pardon en langage chat","Encore une caresse s'il te plaît","Le chat pense à toi","Cœur sur toi, de la part du chat"];
+let p=0;const cat=document.getElementById('cat'),purr=document.getElementById('purr');
+function pet(){purr.textContent=purrs[p++%purrs.length];if(!reduce)burst(4)}
+cat.addEventListener('click',pet);
+cat.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pet()}});
+
+const screen=document.getElementById('screen');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){screen.querySelectorAll('.bub').forEach((b,i)=>setTimeout(()=>b.classList.add('in'),i*450));io.disconnect()}})},{threshold:.4});
+io.observe(screen);
+
+const pleas=["Tu es sûre ?","Mimi s'il te plaaaît","Le chat devient triste…","Pense au chat !","Cutie patoutie, allez","De toute façon, tu n'attraperas jamais ce bouton","Appuie juste sur Oui"];
+const arena=document.getElementById('arena'),no=document.getElementById('no'),yes=document.getElementById('yes'),plea=document.getElementById('plea');
+let tries=0,scale=1;
+function run(e){
+  if(e)e.preventDefault();
+  const a=arena.getBoundingClientRect(),w=no.offsetWidth,h=no.offsetHeight;
+  let x,y,k=0;
+  do{x=Math.random()*(a.width-w);y=Math.random()*(a.height-h);k++}
+  while(k<20&&Math.abs(x-no.offsetLeft)<w&&Math.abs(y-no.offsetTop)<h);
+  no.style.left=x+'px';no.style.top=y+'px';
+  plea.textContent=pleas[Math.min(tries,pleas.length-1)];tries++;
+  scale=Math.min(scale+.12,1.9);yes.style.transform=`scale(${scale})`;
+}
+no.addEventListener('pointerenter',run);
+no.addEventListener('touchstart',run,{passive:false});
+no.addEventListener('click',run);
+
+const end=document.getElementById('end');
+yes.addEventListener('click',()=>{end.classList.add('show');plea.textContent='';burst(reduce?0:60);document.getElementById('close').focus()});
+document.getElementById('close').addEventListener('click',()=>{end.classList.remove('show');yes.focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')end.classList.remove('show')});
+}
+</script>
+</body>
+</html>
